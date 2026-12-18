@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bro 💙</title>
+
+<style>
+body {
+    background: #080d1c;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.glow {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8,
+                0 0 30px #38bdf8,
+                0 0 60px #008cff;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: fade 0.8s ease-out forwards;
+}
+
+.text {
+    position: fixed;
+    color: #38bdf8;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #38bdf8,
+                 0 0 30px #008cff;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: show 1.5s ease-out forwards;
+}
+
+@keyframes fade {
+    to {
+        opacity: 0;
+        scale: 5;
+    }
+}
+
+@keyframes show {
+    0% {
+        opacity: 0;
+        scale: 0.5;
+    }
+    30% {
+        opacity: 1;
+        scale: 1.2;
+    }
+    100% {
+        opacity: 0;
+        scale: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+document.addEventListener("click", function(e) {
+
+    const glow = document.createElement("div");
+    glow.className = "glow";
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+    document.body.appendChild(glow);
+
+    const text = document.createElement("div");
+    text.className = "text";
+    text.innerText = "MY BRO 💙";
+    text.style.left = e.clientX + "px";
+    text.style.top = (e.clientY - 40) + "px";
+    document.body.appendChild(text);
+
+    setTimeout(() => {
+        glow.remove();
+        text.remove();
+    }, 1500);
+
+});
+</script>
+
+</body>
+</html>
